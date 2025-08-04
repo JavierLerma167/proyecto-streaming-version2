@@ -1,0 +1,417 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #151515;
+    color: white;
+    overflow-x: hidden;
+}
+
+.navbar {
+    width: 100%;
+    height: 80px;
+    background-color: #111;
+    position: fixed;
+    z-index: 10;
+    padding: 0 50px;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.logo-container {
+    flex: 1;
+}
+
+.logo {
+    font-size: 30px;
+    color: #e50914;
+}
+
+.menu-container {
+    flex: 6;
+}
+
+.menu-list {
+    display: flex;
+    list-style: none;
+}
+
+.menu-list-item {
+    margin-right: 30px;
+    cursor: pointer;
+}
+
+.menu-list-item.active {
+    font-weight: bold;
+}
+
+.profile-container {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.profile-text-container {
+    margin: 0 20px;
+    cursor: pointer;
+}
+
+.profile-picture {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.toggle {
+    width: 40px;
+    height: 20px;
+    background-color: white;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+    margin-left: 20px;
+}
+
+.toggle-icon {
+    color: goldenrod;
+}
+
+.toggle-ball {
+    width: 18px;
+    height: 18px;
+    background-color: #111;
+    position: absolute;
+    right: 1px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.5s ease all;
+}
+
+.sidebar {
+    width: 50px;
+    height: 100%;
+    background-color: #111;
+    position: fixed;
+    top: 0;
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+}
+
+.left-menu-icon {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 40px;
+    cursor: pointer;
+}
+
+.container {
+    min-height: calc(100vh - 80px);
+    background-color: #151515;
+    color: white;
+    margin-left: 50px;
+    padding: 20px 20px 20px 70px;
+}
+
+.featured-content {
+    height: 50vh;
+    padding: 50px;
+}
+
+.featured-title {
+    width: 200px;
+}
+
+.featured-desc {
+    width: 500px;
+    color: lightgray;
+    margin: 30px 0;
+}
+
+.featured-button {
+    background-color: #e50914;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.movie-list-container {
+    padding: 0 20px;
+}
+
+.movie-list-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-list {
+    display: flex;
+    align-items: center;
+    height: 300px;
+    transform: translateX(0);
+    transition: all 1s ease-in-out;
+}
+
+.movie-list-item {
+    margin-right: 30px;
+    position: relative;
+}
+
+.movie-list-item:hover .movie-list-item-img {
+    transform: scale(1.2);
+    margin: 0 30px;
+    opacity: 0.5;
+}
+
+.movie-list-item:hover .movie-list-item-title,
+.movie-list-item:hover .movie-list-item-desc,
+.movie-list-item:hover .movie-list-item-button {
+    opacity: 1;
+}
+
+.movie-list-item-img {
+    transition: all 1s ease-in-out;
+    width: 270px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.movie-list-item-title {
+    background-color: #333;
+    padding: 0 10px;
+    font-size: 32px;
+    font-weight: bold;
+    position: absolute;
+    top: 10%;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+}
+
+.movie-list-item-desc {
+    background-color: #333;
+    padding: 10px;
+    font-size: 14px;
+    position: absolute;
+    top: 30%;
+    left: 50px;
+    width: 200px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+}
+
+.movie-list-item-button {
+    padding: 10px;
+    background-color: #e50914;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    bottom: 20px;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+}
+
+.arrow {
+    font-size: 120px;
+    position: absolute;
+    top: 90px;
+    right: 0;
+    color: lightgray;
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+/* Login y Register */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #151515;
+}
+
+.auth-form {
+    background-color: #111;
+    padding: 40px;
+    border-radius: 5px;
+    width: 400px;
+}
+
+.auth-title {
+    color: #e50914;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #333;
+    color: white;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #e50914;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.auth-link {
+    color: lightgray;
+    text-align: center;
+    display: block;
+}
+
+.auth-link a {
+    color: #e50914;
+    text-decoration: none;
+}
+
+/* Reproductor */
+.player-container {
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-player {
+    width: 80%;
+    max-width: 1200px;
+}
+
+.video-info {
+    padding: 20px 50px;
+}
+
+.video-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.video-meta {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.video-year, .video-rating, .video-duration {
+    margin-right: 20px;
+    color: lightgray;
+}
+
+.video-desc {
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.rating-container {
+    margin-bottom: 30px;
+}
+
+.star {
+    font-size: 24px;
+    color: gray;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.star.filled {
+    color: gold;
+}
+
+/* Responsive */
+@media only screen and (max-width: 940px) {
+    .menu-container {
+        display: none;
+    }
+    
+    .featured-desc {
+        width: 300px;
+    }
+    
+    .movie-list-item-img {
+        width: 200px;
+    }
+}
+
+/* Modo claro */
+.container.active {
+    background-color: white;
+    color: black;
+}
+
+.navbar.active {
+    background-color: white;
+    color: black;
+}
+
+.sidebar.active {
+    background-color: white;
+    color: black;
+}
+
+.left-menu-icon.active {
+    color: black;
+}
+
+.toggle.active {
+    background-color: black;
+}
+
+.toggle-ball.active {
+    background-color: white;
+    transform: translateX(-20px);
+}
+
+.movie-list-title.active {
+    color: black;
+}
+
+.auth-form.active {
+    background-color: white;
+    color: black;
+}
+
+.auth-title.active {
+    color: #e50914;
+}
+
+.auth-input.active {
+    background-color: lightgray;
+    color: black;
+}

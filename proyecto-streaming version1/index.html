@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nextview - Películas y Series</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+</head>
+
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <h1 class="logo">Nextview</h1>
+            </div>
+            <div class="menu-container">
+                <ul class="menu-list">
+                    <li class="menu-list-item active">Inicio</li>
+                    <li class="menu-list-item">Películas</li>
+                    <li class="menu-list-item">Series</li>
+                    <li class="menu-list-item">Populares</li>
+                    <li class="menu-list-item">Mi Lista</li>
+                </ul>
+            </div>
+            <div class="profile-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar..." class="search-input">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <img class="profile-picture" src="images/profile.jpg" alt="Perfil">
+                <div class="profile-text-container">
+                    <span class="profile-text">Perfil</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                <div class="toggle">
+                    <i class="fas fa-moon toggle-icon"></i>
+                    <i class="fas fa-sun toggle-icon"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <i class="left-menu-icon fas fa-home"></i>
+        <i class="left-menu-icon fas fa-film"></i>
+        <i class="left-menu-icon fas fa-tv"></i>
+        <i class="left-menu-icon fas fa-bookmark"></i>
+        <i class="left-menu-icon fas fa-star"></i>
+        <i class="left-menu-icon fas fa-history"></i>
+        <i class="left-menu-icon fas fa-cog"></i>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <div class="featured-content"
+            style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('images/featured.jpg');">
+            <h1>Stranger Things</h1>
+            <p class="featured-desc">Cuando un niño desaparece, un pueblo descubre un misterio que involucra
+                experimentos secretos, fuerzas sobrenaturales y una niña muy especial.</p>
+            <button class="featured-button">REPRODUCIR</button>
+        </div>
+
+        <!-- Sección de películas -->
+        <div class="movie-list-container">
+            <h1 class="movie-list-title">NUEVOS ESTRENOS</h1>
+            <div class="movie-list-wrapper">
+                <div class="movie-list" id="new-releases">
+                    <!-- Películas se cargarán aquí con JavaScript -->
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+        </div>
+
+        <!-- Más secciones -->
+        <div class="movie-list-container">
+            <h1 class="movie-list-title">POPULARES</h1>
+            <div class="movie-list-wrapper">
+                <div class="movie-list" id="popular">
+                    <!-- Películas se cargarán aquí con JavaScript -->
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+        </div>
+
+        <div class="movie-list-container">
+            <h1 class="movie-list-title">SERIES</h1>
+            <div class="movie-list-wrapper">
+                <div class="movie-list" id="series">
+                    <!-- Series se cargarán aquí con JavaScript -->
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reemplaza los scripts de Firebase por: -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+</body>
+
+</html>

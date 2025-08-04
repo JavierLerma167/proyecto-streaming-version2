@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Nextview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+    <style>
+        /* Estilos adicionales para el panel de admin */
+        .admin-container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+        }
+
+        .admin-tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            background: #222;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .admin-tab.active {
+            background: #e50914;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            border: none;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .form-control:focus {
+            outline: 2px solid #e50914;
+        }
+
+        .file-upload {
+            border: 2px dashed #555;
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #e50914;
+            background: #222;
+        }
+
+        .preview-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 300px;
+            max-height: 200px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .video-preview {
+            width: 100%;
+            max-height: 200px;
+            background: #000;
+        }
+
+        .submit-btn {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #f40612;
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .success {
+            background: #2ecc71;
+            display: block;
+        }
+
+        .error {
+            background: #e74c3c;
+            display: block;
+        }
+
+        .genres-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .genre-tag {
+            background: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .genre-tag.selected {
+            background: #e50914;
+        }
+
+        .season-episode {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <h1 class="logo">Nextview Admin</h1>
+            </div>
+            <div class="profile-container">
+                <button id="logoutBtn" class="auth-button">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar simplificado -->
+    <div class="sidebar">
+        <i class="left-menu-icon fas fa-film active-icon"></i>
+        <i class="left-menu-icon fas fa-tv"></i>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <div class="admin-container">
+            <h1 style="margin-bottom: 30px;">Panel de Administración</h1>
+
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="movies">Películas</div>
+                <div class="admin-tab" data-tab="series">Series</div>
+            </div>
+
+            <!-- Formulario para Películas -->
+            <div id="movies-tab" class="tab-content active">
+                <form id="movie-form" class="form-grid">
+                    <div>
+                        <div class="form-group">
+                            <label for="movie-title">Título</label>
+                            <input type="text" id="movie-title" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movie-description">Descripción</label>
+                            <textarea id="movie-description" class="form-control" rows="5" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movie-release-date">Fecha de lanzamiento</label>
+                            <input type="date" id="movie-release-date" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movie-duration">Duración (minutos)</label>
+                            <input type="number" id="movie-duration" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Géneros</label>
+                            <div class="genres-container" id="movie-genres">
+                                <!-- Géneros se llenarán con JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label>Portada</label>
+                            <div class="file-upload" id="movie-poster-upload">
+                                <i class="fas fa-image" style="font-size: 24px; margin-bottom: 10px;"></i>
+                                <p>Arrastra o haz clic para subir una imagen</p>
+                                <input type="file" id="movie-poster" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="preview-container" id="movie-poster-preview"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Archivo de video</label>
+                            <div class="file-upload" id="movie-video-upload">
+                                <i class="fas fa-video" style="font-size: 24px; margin-bottom: 10px;"></i>
+                                <p>Arrastra o haz clic para subir un video</p>
+                                <input type="file" id="movie-video" accept="video/*" style="display: none;">
+                            </div>
+                            <div class="preview-container" id="movie-video-preview"></div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Subir Película</button>
+                        <div id="movie-status" class="status-message"></div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Formulario para Series -->
+            <div id="series-tab" class="tab-content">
+                <form id="series-form" class="form-grid">
+                    <div>
+                        <div class="form-group">
+                            <label for="series-title">Título</label>
+                            <input type="text" id="series-title" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="series-description">Descripción</label>
+                            <textarea id="series-description" class="form-control" rows="5" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="series-release-date">Fecha de lanzamiento</label>
+                            <input type="date" id="series-release-date" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Temporadas y Episodios</label>
+                            <div id="seasons-container">
+                                <div class="season-episode">
+                                    <input type="number" placeholder="Temporadas" class="form-control"
+                                        id="series-seasons" required>
+                                    <input type="number" placeholder="Episodios" class="form-control"
+                                        id="series-episodes" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Géneros</label>
+                            <div class="genres-container" id="series-genres">
+                                <!-- Géneros se llenarán con JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label>Portada</label>
+                            <div class="file-upload" id="series-poster-upload">
+                                <i class="fas fa-image" style="font-size: 24px; margin-bottom: 10px;"></i>
+                                <p>Arrastra o haz clic para subir una imagen</p>
+                                <input type="file" id="series-poster" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="preview-container" id="series-poster-preview"></div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Subir Serie</button>
+                        <div id="series-status" class="status-message"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Géneros disponibles
+        const genres = [
+            "Acción", "Aventura", "Comedia", "Drama", "Terror",
+            "Ciencia ficción", "Fantasía", "Romance", "Suspenso",
+            "Documental", "Animación", "Crimen", "Misterio"
+        ];
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar autenticación
+            supabase.auth.getUser().then(({ data: { user } }) => {
+                if (!user) {
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // Configurar pestañas
+            setupTabs();
+
+            // Configurar géneros
+            setupGenres();
+
+            // Configurar subida de archivos
+            setupFileUploads();
+
+            // Configurar formularios
+            setupForms();
+
+            // Configurar logout
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                supabase.auth.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            });
+        });
+
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.admin-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remover clase active de todas las pestañas
+                    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                    // Agregar clase active a la pestaña seleccionada
+                    tab.classList.add('active');
+                    document.getElementById(`${tab.dataset.tab}-tab`).classList.add('active');
+                });
+            });
+        }
+
+        function setupGenres() {
+            const movieGenresContainer = document.getElementById('movie-genres');
+            const seriesGenresContainer = document.getElementById('series-genres');
+
+            genres.forEach(genre => {
+                const movieTag = createGenreTag(genre);
+                const seriesTag = createGenreTag(genre);
+
+                movieGenresContainer.appendChild(movieTag);
+                seriesGenresContainer.appendChild(seriesTag);
+            });
+        }
+
+        function createGenreTag(genre) {
+            const tag = document.createElement('div');
+            tag.className = 'genre-tag';
+            tag.textContent = genre;
+            tag.addEventListener('click', () => {
+                tag.classList.toggle('selected');
+            });
+            return tag;
+        }
+
+        function setupFileUploads() {
+            // Configuración para películas
+            setupFileUpload('movie-poster', 'movie-poster-upload', 'movie-poster-preview', true);
+            setupFileUpload('movie-video', 'movie-video-upload', 'movie-video-preview', false);
+
+            // Configuración para series
+            setupFileUpload('series-poster', 'series-poster-upload', 'series-poster-preview', true);
+        }
+
+        function setupFileUpload(inputId, uploadAreaId, previewId, isImage) {
+            const input = document.getElementById(inputId);
+            const uploadArea = document.getElementById(uploadAreaId);
+            const preview = document.getElementById(previewId);
+
+            uploadArea.addEventListener('click', () => input.click());
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#e50914';
+                uploadArea.style.backgroundColor = '#222';
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '#555';
+                uploadArea.style.backgroundColor = 'transparent';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#555';
+                uploadArea.style.backgroundColor = 'transparent';
+
+                if (e.dataTransfer.files.length) {
+                    input.files = e.dataTransfer.files;
+                    updateFilePreview(input, preview, isImage);
+                }
+            });
+
+            input.addEventListener('change', () => {
+                updateFilePreview(input, preview, isImage);
+            });
+        }
+
+        function updateFilePreview(input, preview, isImage) {
+            preview.innerHTML = '';
+
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+
+                reader.onload = (e) => {
+                    if (isImage) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'preview-image';
+                        preview.appendChild(img);
+                    } else {
+                        const video = document.createElement('video');
+                        video.src = e.target.result;
+                        video.controls = true;
+                        video.className = 'video-preview';
+                        preview.appendChild(video);
+                    }
+
+                    const fileName = document.createElement('p');
+                    fileName.textContent = file.name;
+                    preview.appendChild(fileName);
+                };
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function setupForms() {
+            // Formulario de películas
+            document.getElementById('movie-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await handleContentSubmission('movie');
+            });
+
+            // Formulario de series
+            document.getElementById('series-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await handleContentSubmission('series');
+            });
+        }
+
+        async function handleContentSubmission(type) {
+            const statusElement = document.getElementById(`${type}-status`);
+            statusElement.className = 'status-message';
+            statusElement.textContent = '';
+
+            try {
+                // Obtener datos del formulario
+                const title = document.getElementById(`${type}-title`).value;
+                const description = document.getElementById(`${type}-description`).value;
+                const releaseDate = document.getElementById(`${type}-release-date`).value;
+                const posterFile = document.getElementById(`${type}-poster`).files[0];
+
+                if (!posterFile) {
+                    throw new Error('Debes subir una imagen de portada');
+                }
+
+                // Obtener géneros seleccionados
+                const genreTags = document.querySelectorAll(`#${type}-genres .selected`);
+                const genres = Array.from(genreTags).map(tag => tag.textContent);
+
+                // Crear objeto de datos
+                const contentData = {
+                    type,
+                    title,
+                    description,
+                    releaseDate,
+                    genres
+                };
+
+                // Agregar datos específicos según el tipo
+                if (type === 'movie') {
+                    const duration = document.getElementById('movie-duration').value;
+                    const videoFile = document.getElementById('movie-video').files[0];
+
+                    if (!videoFile) {
+                        throw new Error('Debes subir un archivo de video');
+                    }
+
+                    contentData.duration = `${duration} min`;
+
+                    // Subir contenido
+                    const contentId = await uploadContent(contentData, videoFile, posterFile);
+
+                    // Mostrar éxito
+                    statusElement.textContent = `Película "${title}" subida exitosamente con ID: ${contentId}`;
+                    statusElement.classList.add('success');
+
+                    // Resetear formulario
+                    document.getElementById('movie-form').reset();
+                    document.getElementById('movie-poster-preview').innerHTML = '';
+                    document.getElementById('movie-video-preview').innerHTML = '';
+
+                } else if (type === 'series') {
+                    const seasons = document.getElementById('series-seasons').value;
+                    const episodes = document.getElementById('series-episodes').value;
+
+                    contentData.seasons = seasons;
+                    contentData.episodes = episodes;
+
+                    // Subir contenido (sin video para series)
+                    const contentId = await uploadContent(contentData, null, posterFile);
+
+                    // Mostrar éxito
+                    statusElement.textContent = `Serie "${title}" subida exitosamente con ID: ${contentId}`;
+                    statusElement.classList.add('success');
+
+                    // Resetear formulario
+                    document.getElementById('series-form').reset();
+                    document.getElementById('series-poster-preview').innerHTML = '';
+                }
+
+            } catch (error) {
+                console.error(`Error subiendo ${type}:`, error);
+                statusElement.textContent = `Error: ${error.message}`;
+                statusElement.classList.add('error');
+            }
+        }
+    </script>
+</body>
+
+</html>

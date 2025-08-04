@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor - StreamFlix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+</head>
+
+<body>
+    <!-- Barra de navegación (similar a index.html) -->
+
+    <div class="player-container">
+        <video controls class="video-player" id="videoPlayer">
+            Tu navegador no soporta el elemento de video.
+        </video>
+    </div>
+
+    <div class="video-info">
+        <h1 class="video-title" id="videoTitle">Título del video</h1>
+        <div class="video-meta">
+            <span class="video-year" id="videoYear">2023</span>
+            <span class="video-rating" id="videoRating">4.5/5</span>
+            <span class="video-duration" id="videoDuration">120 min</span>
+        </div>
+        <p class="video-desc" id="videoDesc">Descripción del video...</p>
+
+        <div class="rating-container">
+            <h3>Califica este contenido:</h3>
+            <div class="stars" id="starsContainer">
+                <i class="fas fa-star star" data-rating="1"></i>
+                <i class="fas fa-star star" data-rating="2"></i>
+                <i class="fas fa-star star" data-rating="3"></i>
+                <i class="fas fa-star star" data-rating="4"></i>
+                <i class="fas fa-star star" data-rating="5"></i>
+            </div>
+            <p id="ratingMessage"></p>
+        </div>
+    </div>
+
+    <!-- Reemplaza los scripts de Firebase por: -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/player.js"></script>
+</body>
+
+</html>

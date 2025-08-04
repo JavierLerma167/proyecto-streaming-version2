@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - StreamFlix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-form">
+            <h1 class="auth-title">Iniciar Sesión</h1>
+            <input type="email" placeholder="Correo electrónico" class="auth-input" id="loginEmail">
+            <input type="password" placeholder="Contraseña" class="auth-input" id="loginPassword">
+            <button class="auth-button" id="loginButton">Iniciar Sesión</button>
+            <p class="auth-link">¿No tienes una cuenta? <a href="register.html">Regístrate</a></p>
+            <p class="auth-link"><a href="forgot-password.html">¿Olvidaste tu contraseña?</a></p>
+        </div>
+    </div>
+
+    <!-- Reemplaza los scripts de Firebase por: -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('loginButton').addEventListener('click', () => {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            login(email, password)
+                .then(() => {
+                    window.location.href = 'index.html';
+                })
+                .catch(error => {
+                    alert("Error al iniciar sesión: " + error.message);
+                });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Nextview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/stylesprofile.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+</head>
+
+<body>
+    <!-- Barra de navegación (igual que en index.html) -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <h1 class="logo">Nextview</h1>
+            </div>
+            <div class="menu-container">
+                <ul class="menu-list">
+                    <li class="menu-list-item">Inicio</li>
+                    <li class="menu-list-item">Películas</li>
+                    <li class="menu-list-item active">Perfil</li>
+                    <li class="menu-list-item">Series</li>
+                    <li class="menu-list-item">Mi Lista</li>
+                </ul>
+            </div>
+            <div class="profile-container">
+                <div class="toggle">
+                    <i class="fas fa-moon toggle-icon"></i>
+                    <i class="fas fa-sun toggle-icon"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <i class="left-menu-icon fas fa-home"></i>
+        <i class="left-menu-icon fas fa-film"></i>
+        <i class="left-menu-icon fas fa-user active-icon"></i>
+    </div>
+
+    <!-- Contenido principal del perfil -->
+    <div class="container">
+        <div class="profile-content">
+            <!-- Sección superior con foto y datos básicos -->
+            <div class="profile-header">
+                <div class="profile-avatar-container">
+                    <img src="images/profile.jpg" alt="Avatar" class="profile-avatar">
+                    <button class="edit-avatar-btn"><i class="fas fa-camera"></i></button>
+                </div>
+                <h1 class="profile-name" id="profileName">Nombre Usuario</h1>
+                <p class="profile-email" id="profileEmail">usuario@example.com</p>
+                <button class="profile-edit-btn">Editar Perfil</button>
+            </div>
+
+            <!-- Sección de listas del usuario -->
+            <div class="profile-lists">
+                <!-- Favoritos -->
+                <div class="list-container">
+                    <h2 class="list-title"><i class="fas fa-heart list-icon"></i> Favoritos</h2>
+                    <div class="movie-list" id="favoritesList">
+                        <!-- Películas favoritas se cargarán aquí -->
+                    </div>
+                </div>
+
+                <!-- Mi lista -->
+                <div class="list-container">
+                    <h2 class="list-title"><i class="fas fa-bookmark list-icon"></i> Mi Lista</h2>
+                    <div class="movie-list" id="watchlist">
+                        <!-- Películas en "ver después" se cargarán aquí -->
+                    </div>
+                </div>
+
+                <!-- Historial -->
+                <div class="list-container">
+                    <h2 class="list-title"><i class="fas fa-history list-icon"></i> Historial</h2>
+                    <div class="movie-list" id="historyList">
+                        <!-- Películas vistas se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuración -->
+            <div class="profile-settings">
+                <h2 class="settings-title"><i class="fas fa-cog"></i> Configuración</h2>
+                <div class="settings-option">
+                    <span>Notificaciones</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="settings-option">
+                    <span>Modo oscuro</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Cargar datos del perfil
+        document.addEventListener('DOMContentLoaded', async () => {
+            const { data: { user }, error } = await supabase.auth.getUser();
+
+            if (user) {
+                document.getElementById('profileName').textContent = user.user_metadata?.name || 'Usuario';
+                document.getElementById('profileEmail').textContent = user.email;
+
+                // Cargar favoritos
+                loadUserList('favoritesList', user.id, 'favorites');
+
+                // Cargar watchlist
+                loadUserList('watchlist', user.id, 'watchlist');
+            }
+        });
+
+        // Reemplaza loadUserList con:
+        async function loadUserList(elementId, userId, listType) {
+            const { data, error } = await supabase
+                .from('profiles')
+                .select(`
+            ${listType} (
+                movies (*),
+                series (*)
+            )
+        `)
+                .eq('id', userId)
+                .single();
+
+            if (data && data[listType]) {
+                const container = document.getElementById(elementId);
+                container.innerHTML = '';
+
+                data[listType].forEach(item => {
+                    const content = item.movies || item.series;
+                    const type = item.movies ? 'movie' : 'series';
+                    const element = createMovieElement(content, content.id, type);
+                    container.appendChild(element);
+                });
+            }
+        }
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await logout();
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+
+</html>
